@@ -1,0 +1,19 @@
+name: Mirror to public repo
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout private repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to public mirror
+        run: |
+          git remote add public https://x-access-token:${{ secrets.PUBLIC_MIRROR_PAT }}@github.com/crankd/gh-org-repo-sync.git
+          git push public main --force
